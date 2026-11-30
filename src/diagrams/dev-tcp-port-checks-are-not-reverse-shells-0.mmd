@@ -1,0 +1,31 @@
+flowchart TB
+  CMD(["hook command"])
+  GATE{"contains /dev/tcp/?"}
+  WIRE{"wired to shell stdio?"}
+  subgraph PATHS["socket to shell"]
+    direction LR
+    INT["bash -i, 0>&1"]
+    FD[["exec fd to shell"]]
+    FIND["CFG008 error"]
+  end
+  SKIP["no finding"]
+  NOTE["note: printf >&N not wiring"]
+  CMD -->|"1. scan"| GATE
+  GATE -->|"2. yes"| WIRE
+  GATE -.->|"2. no"| SKIP
+  WIRE ==>|"3. interactive"| INT
+  WIRE ==>|"3. fd to shell"| FD
+  INT --> FIND
+  FD --> FIND
+  WIRE -.->|"probe or write"| SKIP
+  NOTE -.- WIRE
+  classDef svc fill:#ffffff,stroke:#64748b,stroke-width:1.4px,color:#0f172a
+  classDef store fill:#f8fafc,stroke:#475569,stroke-width:1.4px,color:#0f172a
+  classDef ext fill:#ffffff,stroke:#94a3b8,stroke-dasharray:4 3,color:#334155
+  classDef hot fill:#fff7ed,stroke:#c2410c,stroke-width:1.6px,color:#7c2d12
+  classDef note fill:#fffbeb,stroke:#d97706,stroke-dasharray:3 3,color:#78350f
+  class CMD ext
+  class GATE,FD svc
+  class WIRE hot
+  class INT,FIND,SKIP store
+  class NOTE note
