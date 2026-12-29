@@ -1,0 +1,18 @@
+flowchart LR
+  classDef svc fill:#f8fafc,stroke:#475569,stroke-width:1px
+  classDef ext fill:#f1f5f9,stroke:#64748b,stroke-width:1px
+  classDef hot fill:#f1f5f9,stroke:#475569,stroke-width:2px
+
+  A{{"codeotter CLI"}}:::ext
+  B["record positional"]:::svc
+  C{"flag before\npositional?"}:::svc
+  D["pr command"]:::hot
+  E["connect command"]:::svc
+  F["GitHub PR / remote"]:::ext
+
+  A -->|1| B
+  B -->|2| C
+  C -- yes --> D
+  C -- no --> D
+  D -->|3| F
+  E -->|3| F
